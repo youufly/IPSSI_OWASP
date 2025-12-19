@@ -1,0 +1,18 @@
+cible = http://localhost:8080/index.php?page=member
+
+1. SQL Injection n°1 (Page Member)
+Cette faille utilise une méthode Union-Based pour extraire des données de la base.
+
+Cible : http://localhost:8080/index.php?page=member
+
+Méthodologie :
+
+Tester la vulnérabilité avec un guillemet ou une commande simple.
+
+Utiliser UNION SELECT pour identifier les colonnes affichées (ici, l'utilisateur et la base de données).
+
+Extraire les informations de la table des utilisateurs.
+
+Commande (Payload) : 5 UNION SELECT first_name, countersign FROM users
+
+Résultat obtenu : L'utilisateur "Flag" possède un "Surname" (qui est en fait son mot de passe/hash) : 5ff9d0165b4f92b14994e5c685cdce28.

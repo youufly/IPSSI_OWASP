@@ -1,0 +1,18 @@
+Dossier 3 : XSS Reflected (Media)
+Fichier : Rapport_XSS_Reflected.txt
+
+Description : Vulnérabilité Cross-Site Scripting (XSS) réfléchie via le paramètre src de la page media. L'application accepte des flux de données non vérifiés, permettant l'exécution de code JavaScript arbitraire dans le navigateur de la victime.
+
+Étapes de reproduction :
+
+Payload : Création d'un script d'alerte : <script>alert('XSS')</script>.
+
+Encodage : Conversion du script en Base64 pour bypasser les filtres d'URL simples.
+
+Injection : Utilisation du protocole data:text/html;base64 dans l'URL.
+
+Exécution : Chargement de l'URL malveillante déclenchant l'exécution du code et l'affichage du flag par le serveur.
+
+Flag Final : 928D819FC19405AE09921A2B71227BD9ABA106F9D2D37AC412E9E5A750F1506D
+
+Remédiation (CVSS Haute) : Mettre en place une Content Security Policy (CSP) stricte interdisant les sources de données data:. Appliquer un filtrage (whitelist) sur les domaines autorisés pour le paramètre src.

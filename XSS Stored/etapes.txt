@@ -1,0 +1,30 @@
+
+
+XSS Stored (Feedback)
+Indice associé : xss_stored_feedback
+
+1. Identification de la faille
+La vulnérabilité a été identifiée sur la page de "Livre d'or" (Guestbook/Feedback). Cette page permet aux utilisateurs de soumettre un nom et un message. Contrairement à une XSS Reflected, les données saisies ici sont enregistrées de manière permanente dans la base de données du serveur et affichées à chaque visiteur de la page.
+
+2. Méthodologie d'exploitation
+L'exploitation consiste à injecter un script malveillant dans l'un des champs de saisie pour vérifier si le serveur neutralise les balises HTML.
+
+Saisie effectuée : Un script JavaScript simple a été inséré dans le champ "Message".
+
+Payload : <script>alert('XSS_FEEDBACK')</script>.
+
+Exécution : Lors de la validation du formulaire, le serveur a enregistré le script sans le filtrer. À chaque rechargement de la page, le navigateur interprète ce code et déclenche une fenêtre d'alerte, prouvant que le code s'exécute dans le contexte du navigateur de l'utilisateur.
+
+
+3. Remédiation (Correctif)
+Le danger d'une XSS Stored est élevé car elle peut toucher tous les utilisateurs consultant la page (vol de cookies, redirection, etc.).
+
+Mesures préconisées :
+
+Échappement des sorties (Output Encoding) : La mesure la plus efficace consiste à convertir les caractères spéciaux en entités HTML avant l'affichage. En PHP, on utilise la fonction htmlspecialchars().
+
+Exemple : <script> devient &lt;script&gt;, ce qui rend le script inoffensif car il est affiché comme du simple texte.
+
+Validation des entrées : Filtrer les données entrantes pour interdire ou supprimer les balises <script> ou les attributs d'événements (comme onclick).
+
+Content Security Policy (CSP) : Implémenter un header CSP pour interdire l'exécution de scripts "inline" (directement dans le HTML), forçant le navigateur à ne charger que des fichiers .js provenant de sources sûres.
